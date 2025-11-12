@@ -4,7 +4,7 @@ import java.util.*;
  * HuffmanCompressor class - compresses text using Huffman coding
  * STUDENT TODO: Complete the implementation of this class
  */
-public class HuffmanCompressor {
+    public class HuffmanCompressor {
     private HuffmanNode root;
     private Map<Character, String> huffmanCodes;
     private String originalText;
@@ -19,7 +19,7 @@ public class HuffmanCompressor {
      * STUDENT TODO: Implement this method
      * 
      * Steps:
-     * 1. Count frequency of each character
+//     * 1. Count frequency of each character
      * 2. Build Huffman tree using PriorityQueue
      * 3. Generate codes by traversing the tree
      * 4. Encode the text using the codes
@@ -56,6 +56,13 @@ public class HuffmanCompressor {
         // Hint: Iterate through the text and update the map
         for (char c : text.toCharArray()) {
             // TODO: Update frequency count for character c
+            //getvalue + 1
+            if(frequencyMap.get(c) != null){ //contains key???
+                frequencyMap.put(c, frequencyMap.get(c)+1 );//??
+            }
+            else{
+                frequencyMap.put(c, 1);
+            }
         }
         
         return frequencyMap;
@@ -82,6 +89,8 @@ public class HuffmanCompressor {
         // TODO: Add all characters as leaf nodes to the priority queue
         for (Map.Entry<Character, Integer> entry : frequencyMap.entrySet()) {
             // TODO: Create a HuffmanNode and add to pq
+            HuffmanNode newNode = new HuffmanNode(entry.getKey(), entry.getValue());
+            pq.add(newNode);
         }
         
         // Special case: if only one unique character
@@ -93,17 +102,18 @@ public class HuffmanCompressor {
         // TODO: Build the tree by combining nodes
         while (pq.size() > 1) {
             // TODO: Remove two nodes with lowest frequency
-            HuffmanNode left = null;  // REPLACE THIS
-            HuffmanNode right = null; // REPLACE THIS
+            HuffmanNode left = pq.poll();  // REPLACE THIS
+            HuffmanNode right = pq.poll(); // REPLACE THIS
             
             // TODO: Create parent node with combined frequency
-            HuffmanNode parent = null; // REPLACE THIS
+            HuffmanNode parent = new HuffmanNode(left.frequency + right.frequency, left, right); // REPLACE THIS
             
             // TODO: Add parent back to queue
+            pq.add(parent);
         }
         
         // TODO: Return the root (last remaining node)
-        return null; // REPLACE THIS
+        return pq.poll(); // REPLACE THIS
     }
     
     /**
@@ -128,8 +138,11 @@ public class HuffmanCompressor {
         }
         
         // TODO: Recursively traverse left (add '0' to code)
-        
+        generateCodes(node.left, code + "0");
+
+
         // TODO: Recursively traverse right (add '1' to code)
+        generateCodes(node.right, code + "1");
     }
     
     /**
@@ -142,6 +155,7 @@ public class HuffmanCompressor {
         // TODO: For each character in text, append its Huffman code
         for (char c : text.toCharArray()) {
             // TODO: Get the code for character c and append to encoded
+            encoded.append(huffmanCodes.get(c)); //ask if the types are good
         }
         
         return encoded.toString();
@@ -169,7 +183,17 @@ public class HuffmanCompressor {
         // TODO: Traverse the tree using the bits
         for (char bit : compressedBits.toCharArray()) {
             // TODO: Move left or right based on bit
-            
+            if(bit == '1'){
+                current = current.right;
+            }
+            else{
+                current = current.left;
+            }
+
+            if(current.isLeaf()){
+                decoded.append(current.character);
+                current = root;
+            }
             // TODO: If reached a leaf node, add character and reset to root
         }
         

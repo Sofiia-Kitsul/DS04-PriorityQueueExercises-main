@@ -7,7 +7,9 @@ public class HuffmanNode implements Comparable<HuffmanNode> {
     int frequency;
     HuffmanNode left;
     HuffmanNode right;
-    
+
+
+
     /**
      * Constructor for leaf node (contains a character)
      */
